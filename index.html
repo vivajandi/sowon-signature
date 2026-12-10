@@ -30,17 +30,64 @@ body{padding:20px}
 .glass{
   position:relative;
   width:190px;
-  background:linear-gradient(145deg,rgba(224,248,255,.79),rgba(150,215,255,.65) 48%,rgba(207,239,255,.78));
-  border:1px solid #f1fcffdd;
-  box-shadow:0 0 18px #b9eaff66,inset 0 0 18px #ffffff99;
+  background:linear-gradient(
+    145deg,
+    rgba(200,212,255,.85),
+    rgba(160,175,240,.78) 48%,
+    rgba(187,200,250,.85)
+  );
+  border:1px solid #e8edffdd;
+  box-shadow:0 0 18px #b4c3ff77,
+    inset 0 0 18px #ffffff88;
   color:white;
   font-family:'Gowun Dodum','Malgun Gothic',sans-serif;
-  text-shadow:0 1px 2px #32628c,0 0 3px #32628c;
-  overflow:hidden
+  text-shadow:0 1px 2px #4c609b,0 0 3px #4c609b;
+  overflow:hidden;
+  isolation:isolate
+}
+
+/* 배경 반짝이 */
+
+.particles{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0
+}
+
+.particle{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,255,255,.8);
+  box-shadow:0 0 5px 1px rgba(255,255,255,.4);
+  animation:floatSpark linear infinite;
+  opacity:0
+}
+
+@keyframes floatSpark{
+  0%{
+    transform:translate(0,30px);
+    opacity:0
+  }
+  25%{opacity:.45}
+  65%{opacity:.25}
+  100%{
+    transform:translate(14px,-65px);
+    opacity:0
+  }
+}
+
+.glass > :not(.particles){
+  z-index:1
+}
+
+.heading,.sub,.rule,.viewport,.footer{
+  position:relative
 }
 
 .main{
-  padding:13px 9px 9px;
+  padding:13px 7px 9px;
   border-radius:17px
 }
 
@@ -66,29 +113,48 @@ body{padding:20px}
   background:linear-gradient(90deg,transparent,white,transparent)
 }
 
+/* 가격, 별, 이름 고정 정렬 */
+
 .item{
   height:25px;
-  display:flex;
+  display:grid;
+  grid-template-columns:52px 10px minmax(0,1fr);
+  column-gap:3px;
   align-items:center;
-  gap:5px;
-  font-size:15px;
+  font-size:16px;
   font-weight:bold;
-  white-space:nowrap
+  white-space:nowrap;
+  line-height:1.2
 }
 
 .item b{
-  width:44px;
+  width:100%;
   text-align:right;
-  flex-shrink:0;
+  font-size:16px;
   font-variant-numeric:tabular-nums
 }
 
 .item small{
+  display:block;
+  width:10px;
+  text-align:center;
   font-size:9px;
+  line-height:1;
   text-shadow:0 0 5px white
 }
 
-.item.long span{font-size:13px}
+.item span{
+  display:block;
+  min-width:0;
+  text-align:left;
+  font-size:16px;
+  letter-spacing:-.3px
+}
+
+.item.long span{
+  font-size:14px;
+  letter-spacing:-.5px
+}
 
 .footer{
   text-align:center;
@@ -103,22 +169,40 @@ body{padding:20px}
 .viewport{
   height:115px;
   overflow:hidden;
-  -webkit-mask-image:linear-gradient(transparent,black 9%,black 91%,transparent);
-  mask-image:linear-gradient(transparent,black 9%,black 91%,transparent)
+  -webkit-mask-image:linear-gradient(
+    transparent,black 9%,black 91%,transparent
+  );
+  mask-image:linear-gradient(
+    transparent,black 9%,black 91%,transparent
+  )
 }
 
-#track{animation:roll 44.2s linear infinite}
-#specialTrack{animation:roll 22.4s linear infinite}
+#track{
+  animation:roll 44.2s linear infinite
+}
+
+#specialTrack{
+  animation:roll 22.4s linear infinite
+}
 
 .main .viewport{height:205px}
 .special .viewport{height:100px}
 
 .special{
-  padding:10px 9px 9px;
+  padding:10px 7px 9px;
   border-radius:17px
 }
 
-.special .item span{font-size:13px}
+.special .item span{
+  font-size:15px;
+  letter-spacing:-.4px
+}
+
+.special .item.long span{
+  font-size:13px
+}
+
+/* 모서리 별 장식 */
 
 .spark{
   position:absolute;
@@ -128,9 +212,25 @@ body{padding:20px}
   pointer-events:none
 }
 
-.a{top:2px;left:5px;font-size:17px}
-.b{top:24px;right:5px;font-size:12px;animation-delay:1s}
-.c{bottom:4px;right:5px;font-size:16px;animation-delay:1.7s}
+.a{
+  top:2px;
+  left:5px;
+  font-size:17px
+}
+
+.b{
+  top:24px;
+  right:5px;
+  font-size:12px;
+  animation-delay:1s
+}
+
+.c{
+  bottom:4px;
+  right:5px;
+  font-size:16px;
+  animation-delay:1.7s
+}
 
 @keyframes roll{
   from{transform:translateY(0)}
@@ -138,8 +238,14 @@ body{padding:20px}
 }
 
 @keyframes twinkle{
-  0%,100%{opacity:.3;transform:scale(.7)}
-  50%{opacity:1;transform:scale(1.2)}
+  0%,100%{
+    opacity:.3;
+    transform:scale(.7)
+  }
+  50%{
+    opacity:1;
+    transform:scale(1.2)
+  }
 }
 </style>
 </head>
@@ -148,27 +254,38 @@ body{padding:20px}
 <div class="container">
 
   <section class="glass main">
+    <div class="particles"></div>
+
     <span class="spark a">✦</span>
     <span class="spark b">✧</span>
     <span class="spark c">✦</span>
+
     <div class="heading">S I G N A T U R E</div>
     <div class="sub">˚₊‧ 소원의 시그니처 ‧₊˚</div>
+
     <div class="rule"></div>
+
     <div class="viewport">
       <div id="track"></div>
     </div>
+
     <div class="rule"></div>
     <div class="footer">✧ MAKE A WISH ✧</div>
   </section>
 
   <section class="glass special">
+    <div class="particles"></div>
+
     <span class="spark a">✦</span>
     <span class="spark c">✧</span>
+
     <div class="heading">S P E C I A L</div>
     <div class="rule" style="margin-top:7px"></div>
+
     <div class="viewport">
       <div id="specialTrack"></div>
     </div>
+
     <div class="rule"></div>
   </section>
 
@@ -212,23 +329,6 @@ const general=[
   [1246,'사랑한다고XX']
 ];
 
-function addItem(parent,[amount,name]){
-  const row=document.createElement('div');
-  row.className='item'+(amount>=1000||name.length>=8?' long':'');
-
-  const b=document.createElement('b');
-  b.textContent=amount+'개';
-
-  const star=document.createElement('small');
-  star.textContent='✦';
-
-  const label=document.createElement('span');
-  label.textContent=name;
-
-  row.append(b,star,label);
-  parent.append(row)
-}
-
 const special=[
   [40,'시간 룰렛'],
   [51,'소원을말해봐 룰렛'],
@@ -246,8 +346,77 @@ const special=[
   [1476,'상치워 방어']
 ];
 
-[...general,...general].forEach(x=>addItem(document.getElementById('track'),x));
-[...special,...special].forEach(x=>addItem(document.getElementById('specialTrack'),x));
+function addItem(parent,[amount,name]){
+  const row=document.createElement('div');
+
+  row.className='item'+(
+    name.length>=7?' long':''
+  );
+
+  const b=document.createElement('b');
+  b.textContent=amount+'개';
+
+  const star=document.createElement('small');
+  star.textContent='✦';
+
+  const label=document.createElement('span');
+  label.textContent=name;
+
+  row.append(b,star,label);
+  parent.append(row)
+}
+
+[...general,...general].forEach(
+  x=>addItem(document.getElementById('track'),x)
+);
+
+[...special,...special].forEach(
+  x=>addItem(document.getElementById('specialTrack'),x)
+);
+
+/* 긴 글씨가 잘리지 않도록 자동 조절 */
+
+function fitText(){
+  document.querySelectorAll('.item span, .item b').forEach(el=>{
+    el.style.fontSize='';
+    let size=parseFloat(getComputedStyle(el).fontSize);
+
+    while(el.scrollWidth>el.clientWidth && size>10){
+      size-=0.25;
+      el.style.fontSize=size+'px';
+    }
+  });
+}
+
+fitText();
+
+if(document.fonts){
+  document.fonts.ready.then(fitText);
+}
+
+window.addEventListener('resize',fitText);
+
+/* 배경 반짝이 생성 */
+
+document.querySelectorAll('.particles').forEach(layer=>{
+  const count=layer.parentElement.classList.contains('main')?32:16;
+
+  for(let i=0;i<count;i++){
+    const particle=document.createElement('span');
+    particle.className='particle';
+
+    const size=1+Math.random()*2.5;
+
+    particle.style.width=size+'px';
+    particle.style.height=size+'px';
+    particle.style.left=Math.random()*100+'%';
+    particle.style.top=Math.random()*100+'%';
+    particle.style.animationDuration=(7+Math.random()*9)+'s';
+    particle.style.animationDelay=(-Math.random()*15)+'s';
+
+    layer.appendChild(particle);
+  }
+});
 </script>
 </body>
 </html>
